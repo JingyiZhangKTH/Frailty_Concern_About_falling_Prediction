@@ -1,0 +1,64 @@
+# Central configuration for training/evaluation
+seed: 42
+target_col: frailty                # Classification target (0=robust, 1=pre-frail, 2=frail)
+            concern about falling  # Classification target (0=low concern, 1=high concern)
+features:
+  - age
+  - bmi
+  - cesd
+  - mhn_avg
+  - mse_avg
+  - hn
+  - se
+  - lzc
+  - activity_pct
+  - 39 mhn scales
+  - pa states sequences -> lstm
+
+model:
+  name: HybridModel
+  params:
+    input_size_seq: 48
+    hidden_size: 16
+    num_layers: 1
+    output_size: 16
+    dropout_prob: 0.3
+    lr: 0.035
+    epochs: 350
+    batch_size: 4
+    optimizer: Adam
+    optimizer_params:
+      lr: 0.035
+    loss_task1: BinaryFocalLoss
+    loss_task1_params:
+      alpha: 0.5
+      gamma: 1.0
+    loss_task2: FocalLoss
+    loss_task2_params:
+      gamma: 2.0
+      alpha: balanced
+
+cv:
+  type: KFold
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+
+metrics:
+  task1:
+    - accuracy
+    - precision
+    - recall
+    - f1_binary
+  task2:
+    - accuracy
+    - precision_weighted
+    - recall_weighted
+    - f1_weighted
+
+paths:
+  pa_xlsx: data/sample_pa.xlsx
+  nonseq_xlsx: data/sample_nonseq.xlsx
+  label_xlsx: data/label.xlsx
+  results_dir: results
+  save_attention: true
