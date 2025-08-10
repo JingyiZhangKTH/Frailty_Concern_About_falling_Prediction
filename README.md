@@ -1,4 +1,4 @@
-# Reproducibility Pack (npj Digital Medicine style)
+# Reproducibility Pack
 
 This package provides code and *de-identified, feature-level* example data to verify the analysis workflow
 without exposing protected patient information. 
